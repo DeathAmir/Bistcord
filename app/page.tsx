@@ -25,8 +25,8 @@ const [nav,setNav]=useState("chat"),[room,setRoom]=useState("گفتگوی آزا
 const [modal,setModal]=useState(""),[tab,setTab]=useState("حساب من"),[friendTab,setFriendTab]=useState("همه");
 const [displayName,setDisplayName]=useState("DeathAmir"),[tag,setTag]=useState("deathamir"),[bio,setBio]=useState("سازنده و توسعه‌دهنده؛ عاشق کدنویسی و ساختن چیزهای جدید. ⚡"),[customStatus,setCustomStatus]=useState("در حال توسعه Bistcord"),[status,setStatus]=useState<Status>("online"),[dark,setDark]=useState(true),[notice,setNotice]=useState("");
 const [membersOpen,setMembersOpen]=useState(true),[rooms,setRooms]=useState(["عمومی","گفتگوی آزاد","گیمینگ","پروژه‌ها","پشتیبانی"]),[newRoom,setNewRoom]=useState(""),[muted,setMuted]=useState(false),[deafened,setDeafened]=useState(false);
-useEffect(()=>{try{const x=JSON.parse(localStorage.getItem("bistcord-profile")||"{}");if(x.displayName)setDisplayName(x.displayName);if(x.tag)setTag(x.tag);if(x.bio)setBio(x.bio);if(x.customStatus)setCustomStatus(x.customStatus);if(x.dark!==undefined)setDark(x.dark)}catch{}},[]);
-useEffect(()=>{try{localStorage.setItem("bistcord-profile",JSON.stringify({displayName,tag,bio,customStatus,dark}))}catch{}},[displayName,tag,bio,customStatus,dark]);
+useEffect(()=>{try{const x=JSON.parse(localStorage.getItem("bistcord-profile")||"{}");if(x.displayName)setDisplayName(x.displayName);if(x.tag)setTag(x.tag);if(x.bio)setBio(x.bio);if(x.customStatus)setCustomStatus(x.customStatus);if(x.status)setStatus(x.status);if(x.dark!==undefined)setDark(x.dark)}catch{}},[]);
+useEffect(()=>{try{localStorage.setItem("bistcord-profile",JSON.stringify({displayName,tag,bio,customStatus,status,dark}))}catch{}},[displayName,tag,bio,customStatus,status,dark]);
 const currentPeople=people.map((p,i)=>i===0?{...p,name:displayName,handle:"@"+tag,status,activity:customStatus}:p);
 const online=currentPeople.filter(p=>p.status==="online").length;
 const filtered=useMemo(()=>currentPeople.filter(p=>(p.name+p.handle).toLowerCase().includes(query.toLowerCase())&&(friendTab==="همه"||(friendTab==="آنلاین"?p.status==="online":p.status!=="online"))),[query,friendTab,currentPeople]);
