@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import {
   Activity, AtSign, Bell, Bookmark, Check, ChevronDown, ChevronLeft, Code2,
   Compass, Crown, Gamepad2, Globe2, Hash, Headphones, Image as ImageIcon,
-  Lock, LogOut, MessageCircle, Mic, Monitor, MoreHorizontal, Pin, Plus,
+  Lock, LogOut, MessageCircle, Mic, MoreHorizontal, Pin, Plus,
   Search, Send, Settings, Shield, ShieldCheck, Smile, Sun, Moon, User,
-  UserPlus, Users, Volume2, X, Zap
+  UserPlus, Users, X, Zap
 } from "lucide-react";
 
 type Status = "online" | "idle" | "busy" | "offline";
@@ -61,7 +61,7 @@ function Role({ name, compact = false }: { name: string; compact?: boolean }) {
   const role = roleMeta[name] ?? roleMeta["عضو"];
   const Icon = role.icon;
   return (
-    <span className={"role-badge" + (compact ? " compact" : "")} style={{ "--role-color": role.color } as React.CSSProperties} title={role.label}>
+    <span className={"role-badge" + (compact ? " compact" : "")} style={{ "--role-color": role.color } as CSSProperties} title={role.label}>
       <Icon aria-hidden="true" />
       <span>{role.label}</span>
     </span>
@@ -273,11 +273,11 @@ export default function Home() {
         ) : nav === "friends" ? (
           <div className="directory-page"><div className="page-intro"><div><span className="eyebrow">ارتباطات شما</span><h1>آدم‌های خودت رو پیدا کن.</h1><p>دوستانت رو ببین، وضعیتشون رو دنبال کن و گفتگو رو شروع کن.</p></div><button className="primary-button" onClick={() => setModal("invite")}><UserPlus /> دعوت دوست</button></div>
             <div className="directory-tabs">{["همه", "آنلاین", "آفلاین"].map(value => <button key={value} className={friendTab === value ? "active" : ""} onClick={() => setFriendTab(value)}>{value}</button>)}</div>
-            <div className="people-grid">{filtered.map(person => <article className="person-card" key={person.id}><div className="person-cover" style={{ "--person-color": person.color } as React.CSSProperties} /><Avatar person={person} size={56} /><h3>{person.name}{person.staff && <StaffBadge />}</h3><span className="person-handle">{person.handle}</span><Role name={person.role} /><p>{person.activity}</p><div className="person-actions"><button onClick={() => toast("گفتگو با " + person.name + " در نسخه نمایشی") }><MessageCircle /> پیام</button><button onClick={() => setModal("profile")}><User /> پروفایل</button></div></article>)}</div>
+            <div className="people-grid">{filtered.map(person => <article className="person-card" key={person.id}><div className="person-cover" style={{ "--person-color": person.color } as CSSProperties} /><Avatar person={person} size={56} /><h3>{person.name}{person.staff && <StaffBadge />}</h3><span className="person-handle">{person.handle}</span><Role name={person.role} /><p>{person.activity}</p><div className="person-actions"><button onClick={() => toast("گفتگو با " + person.name + " در نسخه نمایشی") }><MessageCircle /> پیام</button><button onClick={() => setModal("profile")}><User /> پروفایل</button></div></article>)}</div>
           </div>
         ) : nav === "discover" ? (
           <div className="directory-page"><div className="page-intro"><div><span className="eyebrow">جوامع تازه</span><h1>فضای بعدی تو منتظرته.</h1><p>انجمن‌هایی برای بازی، برنامه‌نویسی، هنر و گفتگو.</p></div></div>
-            <div className="discover-grid">{[{ name: "گیمینگ فارسی", desc: "با هم بازی کنیم، تیم بسازیم و رقابت کنیم.", count: "۲٫۴ هزار عضو", color: "#6e8df0", icon: <Gamepad2 /> }, { name: "کدنویس‌ها", desc: "از اولین خط کد تا پروژه‌های بزرگ.", count: "۱٫۲ هزار عضو", color: "#47b9ed", icon: <Code2 /> }, { name: "کافه شبانه", desc: "گپ دوستانه، موسیقی و حال خوب.", count: "۸۶۰ عضو", color: "#b18af0", icon: <MessageCircle /> }].map(space => <article className="discover-card" key={space.name}><div className="discover-art" style={{ "--space-color": space.color } as React.CSSProperties}>{space.icon}</div><div className="discover-content"><h3>{space.name}</h3><p>{space.desc}</p><small>{space.count}</small><button className="primary-button" onClick={() => toast("پیوستن به انجمن در نسخه نمایشی است.")}>مشاهده انجمن <ChevronLeft /></button></div></article>)}</div>
+            <div className="discover-grid">{[{ name: "گیمینگ فارسی", desc: "با هم بازی کنیم، تیم بسازیم و رقابت کنیم.", count: "۲٫۴ هزار عضو", color: "#6e8df0", icon: <Gamepad2 /> }, { name: "کدنویس‌ها", desc: "از اولین خط کد تا پروژه‌های بزرگ.", count: "۱٫۲ هزار عضو", color: "#47b9ed", icon: <Code2 /> }, { name: "کافه شبانه", desc: "گپ دوستانه، موسیقی و حال خوب.", count: "۸۶۰ عضو", color: "#b18af0", icon: <MessageCircle /> }].map(space => <article className="discover-card" key={space.name}><div className="discover-art" style={{ "--space-color": space.color } as CSSProperties}>{space.icon}</div><div className="discover-content"><h3>{space.name}</h3><p>{space.desc}</p><small>{space.count}</small><button className="primary-button" onClick={() => toast("پیوستن به انجمن در نسخه نمایشی است.")}>مشاهده انجمن <ChevronLeft /></button></div></article>)}</div>
           </div>
         ) : (
           <div className="directory-page"><div className="page-intro"><div><span className="eyebrow">حضور اجتماعی</span><h1>اتفاقات دنیای تو.</h1><p>بازی‌ها، گفتگوها و فعالیت‌های اخیر دوستانت.</p></div></div>
